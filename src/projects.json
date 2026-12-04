@@ -11,6 +11,18 @@
     "siteUrl": "https://trashoscope.com/"
   },
   {
+    "id": "WaitWhat",
+    "placeholderImage": "placeholder-engineering.webp",
+    "name": "Wait What?",
+    "description": {
+      "en": "Browse and search technical studies on AI tools, web frameworks, and programming languages.",
+      "fr": "Parcourez des études techniques sur les outils d’IA, les frameworks web et les langages de programmation, ou recherchez dans leur contenu."
+    },
+    "tags": ["Technical Studies", "AI", "Developer Tools"],
+    "siteUrl": "https://waitwhat.grasdouble.fr",
+    "repositoryUrl": "https://github.com/grasdouble/WaitWhat"
+  },
+  {
     "id": "mapositiongps",
     "name": "Ma Position GPS",
     "description": {
