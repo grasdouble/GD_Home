@@ -55,6 +55,18 @@
     "siteUrl": "https://kitia.grasdouble.fr",
     "repositoryUrl": "https://github.com/grasdouble/Kitia"
   },
+  {
+    "id": "trends",
+    "placeholderImage": "placeholder-analytics.webp",
+    "name": "Trends",
+    "description": {
+      "en": "Discover the public GitHub repositories that are rising fast relative to their size, and filter them by your tastes.",
+      "fr": "Découvrez les dépôts GitHub publics qui montent vite par rapport à leur taille, et filtrez-les selon vos goûts."
+    },
+    "tags": ["GitHub", "Developer Tools"],
+    "siteUrl": "https://trends.grasdouble.fr",
+    "repositoryUrl": "https://github.com/grasdouble/Trends"
+  },
     {
     "id": "AI-Kit",
     "placeholderImage": "placeholder-experiment.webp",
