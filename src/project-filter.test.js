@@ -37,6 +37,17 @@ test('every configured project has bilingual descriptions and valid tags', () =>
   }
 });
 
+test('ignores accents and apostrophe style in both the query and the content', () => {
+  assert.deepEqual(filterProjects(projects, { query: 'systeme' }).map((project) => project.id), ['lufa-design']);
+  assert.deepEqual(filterProjects(projects, { query: 'dépot' }).map((project) => project.id), ['dashboard']);
+  assert.deepEqual(filterProjects(projects, { query: "d'ia" }).map((project) => project.id), ['kitia']);
+});
+
+test('matches every word of the query in any order', () => {
+  assert.deepEqual(filterProjects(projects, { query: '  tools   repository ' }).map((project) => project.id), ['dashboard']);
+  assert.deepEqual(filterProjects(projects, { query: 'repository storybook' }), []);
+});
+
 test('trims search input and returns projects in config order for an empty query', () => {
   assert.deepEqual(filterProjects(projects, { query: '   ' }).map((project) => project.id), ['lufa-design', 'kitia', 'dashboard']);
 });

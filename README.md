@@ -12,6 +12,8 @@ pnpm install
 pnpm dev
 ```
 
+The development and preview servers listen on localhost only. Add `--host` (`pnpm dev --host`) to reach them from another device on a trusted network.
+
 Run `pnpm test` to execute the project-filter tests. `.github/workflows/ci.yml` runs tests and a production build on pull requests and pushes to `main`; it validates workflow files with the shared `Lufa-CICD` actions.
 
 ## GitHub Pages deployment
@@ -29,7 +31,7 @@ The site sends the default `page_view` event and a `link_click` event for clicke
 
 ## Data and site links
 
-The displayed projects are maintained in `src/projects.json`; the application does not query GitHub at runtime. Each entry contains a string `id`, a display `name`, bilingual `description` text, and `tags`. The array order is the display order. Search uses project names, descriptions, and tags; filters use tags.
+The displayed projects are maintained in `src/projects.json`; the application does not query GitHub at runtime. Each entry contains a string `id`, a display `name`, bilingual `description` text, and `tags`. The array order is the display order. Search uses project names, descriptions, and tags; it ignores case and accents and matches every word in any order. Press ⌘K (Ctrl+K outside Apple platforms) to focus the search field. Filters use tags.
 
 Set the optional `"hidden": true` field to keep a project in the file without showing it in the gallery, search results, project count, or tag filters. Omit the field or set it to `false` to show the project. Hidden projects are still included in the site's client-side data.
 

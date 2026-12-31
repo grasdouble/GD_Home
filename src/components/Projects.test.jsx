@@ -35,6 +35,18 @@ it('filters by any assigned tag and displays all tags on each project', () => {
   expect(within(card).getByText('AI')).toBeInTheDocument();
 });
 
+it('focuses the search field with the platform keyboard shortcut', () => {
+  render(<ProjectsHarness />);
+  const search = screen.getByRole('textbox', { name: 'Search projects' });
+
+  // jsdom reports no Apple platform, so the shortcut is Ctrl+K.
+  expect(fireEvent.keyDown(window, { key: 'k', metaKey: true })).toBe(true);
+  expect(search).not.toHaveFocus();
+
+  expect(fireEvent.keyDown(window, { key: 'k', ctrlKey: true })).toBe(false);
+  expect(search).toHaveFocus();
+});
+
 it('applies search within the active tag and shows the empty state', () => {
   render(<ProjectsHarness />);
 
