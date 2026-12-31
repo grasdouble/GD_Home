@@ -1,10 +1,25 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Search } from 'lucide-react';
 import { filterProjects } from '../project-filter.js';
 import ProjectCard from './ProjectCard.jsx';
 import styles from './Projects.module.css';
 
 export default function Projects({ repos, locale, text, query, onQueryChange, activeFilter, onFilterChange }) {
+  const searchRef = useRef(null);
+  const isApple = /Mac|iPhone|iPad/.test(navigator.platform);
+
+  useEffect(() => {
+    function handleSearchShortcut(event) {
+      const modifier = isApple ? event.metaKey : event.ctrlKey;
+      if (!modifier || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      searchRef.current.focus();
+    }
+
+    window.addEventListener('keydown', handleSearchShortcut);
+    return () => window.removeEventListener('keydown', handleSearchShortcut);
+  }, [isApple]);
+
   const categories = useMemo(
     () => [locale === 'fr' ? 'Tous' : 'All', ...new Set(repos.flatMap((repo) => repo.tags).filter(Boolean))],
     [repos, locale],
@@ -35,8 +50,8 @@ export default function Projects({ repos, locale, text, query, onQueryChange, ac
         </div>
         <label className={styles.searchBox}>
           <Search size={16} />
-          <input value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder={text.search} aria-label={text.search} />
-          <kbd>⌘ K</kbd>
+          <input ref={searchRef} value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder={text.search} aria-label={text.search} aria-keyshortcuts={isApple ? 'Meta+K' : 'Control+K'} />
+          <kbd>{isApple ? '⌘ K' : 'Ctrl K'}</kbd>
         </label>
       </div>
       {filteredRepos.length === 0

@@ -1,4 +1,6 @@
 .card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 10px 10px 0;
   border: 1px solid #263951;
@@ -11,7 +13,7 @@
 .visual {
   position: relative;
   display: grid;
-  height: 164px;
+  aspect-ratio: 1200 / 550;
   place-items: center;
   overflow: hidden;
   isolation: isolate;
@@ -22,7 +24,6 @@
 .visual3 { background: radial-gradient(circle at 70% 26%, #1d5a69, #163747 60%, #10212e); }
 .visualIndex, .visualCaption {
   position: absolute;
-  z-index: 2;
   color: #92acc4;
   font: 9px 'DM Mono', monospace;
   letter-spacing: .7px;
@@ -64,15 +65,10 @@
 .metaTag { padding: 2px 4px; border: 1px solid #344a62; border-radius: 3px; color: #9eb4ca; font: 8px 'DM Mono', monospace; letter-spacing: .25px; text-transform: uppercase; }
 .meta > span:last-child { display: flex; align-items: center; gap: 5px; }
 .statusDot { width: 6px; height: 6px; border-radius: 50%; background: #58d5a0; box-shadow: 0 0 8px #58d5a077; }
-.title { margin: 0 2px 5px; color: #e7eff9; font: 700 16px Manrope, sans-serif; letter-spacing: -.4px; text-transform: capitalize; }
-.description { height: 34px; overflow: hidden; margin: 0 2px 14px; color: #9aa9bd; font-size: 11px; line-height: 1.55; }
+.title { margin: 0 2px 5px; color: #e7eff9; font: 700 16px Manrope, sans-serif; letter-spacing: -.4px; }
+.description { flex: 1; margin: 0 2px 14px; color: #9aa9bd; font-size: 11px; line-height: 1.55; }
 .footer { display: flex; height: 43px; align-items: center; justify-content: space-between; margin: 0 2px; border-top: 1px solid #26374d; }
 .footer > a { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; }
 .footer > a svg { color: var(--accent); }
 .repoActions { display: flex; align-items: center; gap: 12px; color: #93a5bb; font-size: 10px; }
 .repoActions a { display: flex; color: #9bb0c9; }
-
-@media (max-width: 600px) {
-  .visual { height: 190px; }
-  .description { height: auto; min-height: 18px; }
-}

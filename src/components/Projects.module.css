@@ -20,6 +20,7 @@
 .selected { background: #164d79; color: #e9f6ff; box-shadow: inset 0 0 0 1px #327fb3; }
 .searchBox {
   display: flex;
+  flex: none;
   width: 232px;
   height: 37px;
   align-items: center;
@@ -35,6 +36,7 @@
 .searchBox input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #e8eef8; font-size: 11px; }
 .searchBox input::placeholder, .searchBox kbd { color: #74869d; }
 .searchBox kbd { white-space: nowrap; font: 9px 'DM Mono', monospace; }
+@media (hover: none) { .searchBox kbd { display: none; } }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 20px; }
 .emptyState { display: flex; min-height: 180px; align-items: center; justify-content: center; color: #a3b2c6; font-size: 13px; }
 
