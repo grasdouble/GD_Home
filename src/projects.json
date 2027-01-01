@@ -1,6 +1,7 @@
 [
   {
     "id": "trashoscope",
+    "index": 8,
     "name": "Trashoscope",
     "description": {
       "en": "A daily satirical horoscope with unsolicited advice for all twelve zodiac signs.",
@@ -12,6 +13,7 @@
   },
   {
     "id": "WaitWhat",
+    "index": 11,
     "placeholderImage": "placeholder-engineering.webp",
     "name": "Wait What?",
     "description": {
@@ -24,6 +26,7 @@
   },
   {
     "id": "mapositiongps",
+    "index": 7,
     "name": "Ma Position GPS",
     "description": {
       "en": "Find, share, or open your GPS coordinates in Google Maps, Waze, or Apple Maps.",
@@ -34,6 +37,7 @@
   },
   {
     "id": "lexigrid",
+    "index": 9,
     "placeholderImage": "placeholder-experiment.webp",
     "name": "LexiGrid",
     "description": {
@@ -45,6 +49,7 @@
   },
   {
     "id": "Kitia",
+    "index": 5,
     "placeholderImage": "placeholder-analytics.webp",
     "name": "Kitia",
     "description": {
@@ -57,6 +62,7 @@
   },
   {
     "id": "trends",
+    "index": 12,
     "placeholderImage": "placeholder-analytics.webp",
     "name": "Trends",
     "description": {
@@ -69,6 +75,7 @@
   },
     {
     "id": "AI-Kit",
+    "index": 6,
     "placeholderImage": "placeholder-experiment.webp",
     "name": "AI-Kit",
     "description": {
@@ -81,6 +88,7 @@
   },
   {
     "id": "Lufa-Design-System",
+    "index": 2,
     "placeholderImage": "placeholder-design.webp",
     "name": "Lufa Design System",
     "description": {
@@ -93,6 +101,7 @@
   },
   {
     "id": "Lufa-CICD",
+    "index": 4,
     "placeholderImage": "placeholder-engineering.webp",
     "name": "Lufa CI/CD",
     "description": {
@@ -105,6 +114,7 @@
   },
   {
     "id": "Lufa-Core",
+    "index": 3,
     "placeholderImage": "placeholder-coding.webp",
     "name": "Lufa Core",
     "description": {
@@ -117,6 +127,7 @@
   },
   {
     "id": "handbook",
+    "index": 10,
     "placeholderImage": "placeholder-engineering.webp",
     "name": "Handbook",
     "description": {
@@ -128,6 +139,7 @@
   },
   {
     "id": "sebastien-lemouillour.fr",
+    "index": 1,
     "placeholderImage": "placeholder-launch.webp",
     "name": "sebastien-lemouillour.fr",
     "description": {

@@ -31,7 +31,13 @@ The site sends the default `page_view` event and a `link_click` event for clicke
 
 ## Data and site links
 
-The displayed projects are maintained in `src/projects.json`; the application does not query GitHub at runtime. Each entry contains a string `id`, a display `name`, bilingual `description` text, and `tags`. The array order is the display order. Search uses project names, descriptions, and tags; it ignores case and accents and matches every word in any order. Press ⌘K (Ctrl+K outside Apple platforms) to focus the search field. Filters use tags.
+The displayed projects are maintained in `src/projects.json`; the application does not query GitHub at runtime. Each entry contains a string `id`, a numeric `index`, a display `name`, bilingual `description` text, and `tags`. Search uses project names, descriptions, and tags; it ignores case and accents and matches every word in any order. Press ⌘K (Ctrl+K outside Apple platforms) to focus the search field. Filters use tags.
+
+Projects are displayed by `index`, highest first. The position of an entry in the file has no effect. Indexes run from 1 to the number of entries, with no gap or duplicate, hidden projects included; `pnpm test` checks this.
+
+- A new project takes the highest index + 1, so it appears first.
+- To put a project at a specific place, count that place among the visible cards from the top ("second" means the second card, not `index: 2`), then renumber the other entries so the sequence stays complete.
+- After removing a project, renumber the entries to close the gap.
 
 Set the optional `"hidden": true` field to keep a project in the file without showing it in the gallery, search results, project count, or tag filters. Omit the field or set it to `false` to show the project. Hidden projects are still included in the site's client-side data.
 

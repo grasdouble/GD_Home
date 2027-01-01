@@ -37,6 +37,12 @@ test('every configured project has bilingual descriptions and valid tags', () =>
   }
 });
 
+test('configured project indexes run from 1 to the project count without gaps or duplicates', () => {
+  const indexes = configuredProjects.map((project) => project.index).sort((a, b) => a - b);
+
+  assert.deepEqual(indexes, configuredProjects.map((_, position) => position + 1));
+});
+
 test('ignores accents and apostrophe style in both the query and the content', () => {
   assert.deepEqual(filterProjects(projects, { query: 'systeme' }).map((project) => project.id), ['lufa-design']);
   assert.deepEqual(filterProjects(projects, { query: 'dépot' }).map((project) => project.id), ['dashboard']);

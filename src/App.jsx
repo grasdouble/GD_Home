@@ -6,7 +6,9 @@ import Hero from './components/Hero.jsx';
 import Projects from './components/Projects.jsx';
 import translations from './translations.jsx';
 
-const visibleProjects = projects.filter((project) => project.hidden !== true);
+const visibleProjects = projects
+  .filter((project) => project.hidden !== true)
+  .sort((a, b) => b.index - a.index);
 
 function getInitialLocale() {
   try {
