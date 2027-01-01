@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 import App from './App.jsx';
+import projects from './projects.json';
 
 function setBrowserLanguages(languages) {
   Object.defineProperty(navigator, 'languages', { configurable: true, value: languages });
@@ -23,6 +24,16 @@ it('uses the first supported browser language when no preference is saved', asyn
   await waitFor(() => expect(document.documentElement).toHaveAttribute('lang', 'fr'));
   expect(document.title).toBe('Grasdouble — Sites & projets');
   expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', "Explorez les sites et projets web de l'organisation GitHub grasdouble.");
+});
+
+it('displays visible projects by descending index', () => {
+  render(<App />);
+
+  const expected = projects
+    .filter((project) => !project.hidden)
+    .sort((a, b) => b.index - a.index)
+    .map((project) => project.name);
+  expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(expected);
 });
 
 it('prefers a saved language and persists later user changes', async () => {
