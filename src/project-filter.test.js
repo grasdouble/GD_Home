@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { filterProjects } from './project-filter.js';
 import configuredProjects from './projects.json' with { type: 'json' };
+import highlights from './highlights.json' with { type: 'json' };
 const projects = [
   { id: 'lufa-design', name: 'Lufa Design', description: { en: 'Design system', fr: 'Système de design' }, tags: ['TypeScript', 'Design System', 'Storybook'] },
   { id: 'kitia', name: 'Kitia', description: { en: 'AI tools', fr: 'Outils d’IA' }, tags: ['TUI', 'CLI', 'AI'] },
@@ -41,6 +42,14 @@ test('configured project indexes run from 1 to the project count without gaps or
   const indexes = configuredProjects.map((project) => project.index).sort((a, b) => a - b);
 
   assert.deepEqual(indexes, configuredProjects.map((_, position) => position + 1));
+});
+
+test('highlights reference at most three distinct visible projects', () => {
+  const visibleIds = configuredProjects.filter((project) => !project.hidden).map((project) => project.id);
+
+  assert.ok(highlights.length <= 3, 'at most three projects can be highlighted');
+  assert.equal(new Set(highlights).size, highlights.length, 'a project is highlighted twice');
+  for (const id of highlights) assert.ok(visibleIds.includes(id), `${id} is unknown or hidden`);
 });
 
 test('ignores accents and apostrophe style in both the query and the content', () => {

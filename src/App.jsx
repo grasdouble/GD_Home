@@ -1,14 +1,19 @@
 import { useEffect, useState } from 'react';
 import projects from './projects.json';
+import highlights from './highlights.json';
 import styles from './App.module.css';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
+import Highlights from './components/Highlights.jsx';
 import Projects from './components/Projects.jsx';
 import translations from './translations.jsx';
 
 const visibleProjects = projects
   .filter((project) => project.hidden !== true)
   .sort((a, b) => b.index - a.index);
+const highlightedProjects = highlights
+  .map((id) => visibleProjects.find((project) => project.id === id))
+  .filter(Boolean);
 
 function getInitialLocale() {
   try {
@@ -48,6 +53,7 @@ export default function App() {
         explore={text.explore}
         illustrationLabel={locale === 'fr' ? 'Panda GrasDouble devant un ordinateur' : 'GrasDouble panda at a computer'}
       />
+      <Highlights projects={highlightedProjects} locale={locale} text={text} />
       <Projects
         repos={visibleProjects}
         locale={locale}
