@@ -7,6 +7,10 @@ The public showcase of Grasdouble websites and projects.
 **Project**:
 A website or repository listed in the gallery.
 
+**Highlighted project**:
+A **Project** put forward in its own section above the full list, where it also remains. A **Hidden project** cannot be highlighted.
+_Avoid_: Featured project, pinned project
+
 **Hidden project**:
 A **Project** kept in the catalog but not shown to visitors. It keeps its **Index**.
 

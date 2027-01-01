@@ -1,7 +1,15 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 import App from './App.jsx';
 import projects from './projects.json';
+
+function section(id) {
+  return within(document.getElementById(id));
+}
+
+function headingNames(id) {
+  return section(id).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
+}
 
 function setBrowserLanguages(languages) {
   Object.defineProperty(navigator, 'languages', { configurable: true, value: languages });
@@ -20,7 +28,7 @@ it('uses the first supported browser language when no preference is saved', asyn
   render(<App />);
 
   expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Des idées qui');
-  expect(screen.getByText(/Interface en terminal pour découvrir/)).toBeInTheDocument();
+  expect(section('projets').getByText(/Interface en terminal pour découvrir/)).toBeInTheDocument();
   await waitFor(() => expect(document.documentElement).toHaveAttribute('lang', 'fr'));
   expect(document.title).toBe('Grasdouble — Sites & projets');
   expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', "Explorez les sites et projets web de l'organisation GitHub grasdouble.");
@@ -33,7 +41,21 @@ it('displays visible projects by descending index', () => {
     .filter((project) => !project.hidden)
     .sort((a, b) => b.index - a.index)
     .map((project) => project.name);
-  expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(expected);
+  expect(headingNames('projets')).toEqual(expected);
+});
+
+it('offers the configured highlights in order and keeps them while the list is searched', () => {
+  render(<App />);
+  const offered = () => within(section('highlights').getByRole('group')).getAllByRole('button').map((button) => button.textContent);
+  const highlighted = ['Kitia', 'Lufa Design System', 'sebastien-lemouillour.fr'];
+
+  expect(offered()).toEqual(highlighted);
+
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'handbook' } });
+
+  expect(headingNames('projets')).toEqual(['Handbook']);
+  expect(offered()).toEqual(highlighted);
+  expect(headingNames('highlights')).toEqual(['Kitia']);
 });
 
 it('prefers a saved language and persists later user changes', async () => {
@@ -41,7 +63,7 @@ it('prefers a saved language and persists later user changes', async () => {
   render(<App />);
 
   expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Ideas that');
-  expect(screen.getByText(/A terminal UI for discovering/)).toBeInTheDocument();
+  expect(section('projets').getByText(/A terminal UI for discovering/)).toBeInTheDocument();
   await waitFor(() => expect(document.documentElement).toHaveAttribute('lang', 'en'));
   expect(document.title).toBe('Grasdouble — Websites & projects');
   expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', 'Explore the websites and web projects of the Grasdouble GitHub organization.');
@@ -52,5 +74,5 @@ it('prefers a saved language and persists later user changes', async () => {
   expect(document.title).toBe('Grasdouble — Sites & projets');
   expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', "Explorez les sites et projets web de l'organisation GitHub grasdouble.");
   expect(localStorage.getItem('grasdouble-locale')).toBe('fr');
-  expect(screen.getByText(/Interface en terminal pour découvrir/)).toBeInTheDocument();
+  expect(section('projets').getByText(/Interface en terminal pour découvrir/)).toBeInTheDocument();
 });

@@ -26,7 +26,7 @@ In the repository settings, set **Pages → Build and deployment → Source** to
 
 The site initializes GA4 with its Measurement ID in `src/main.jsx`. The ID is public and can be committed to the application.
 
-The site sends the default `page_view` event and a `link_click` event for clicked links. Each click includes `link_id`, `link_text`, `link_url`, `link_domain`, and `link_location`; project links have stable IDs such as `<project-id>_website` and `<project-id>_repository`.
+The site sends the default `page_view` event and a `link_click` event for clicked links. Each click includes `link_id`, `link_text`, `link_url`, `link_domain`, and `link_location`; project links have stable IDs such as `<project-id>_website` and `<project-id>_repository`. Links in the highlight section use `<project-id>_highlight_website` and `<project-id>_highlight_repository`.
 
 
 ## Data and site links
@@ -38,6 +38,8 @@ Projects are displayed by `index`, highest first. The position of an entry in th
 - A new project takes the highest index + 1, so it appears first.
 - To put a project at a specific place, count that place among the visible cards from the top ("second" means the second card, not `index: 2`), then renumber the other entries so the sequence stays complete.
 - After removing a project, renumber the entries to close the gap.
+
+`src/highlights.json` lists the `id` of the projects to show in the highlight section above the full list. The section shows one project at a time, in list order, starting with the first entry. It advances every 6 seconds and visitors can pick a project by name. Autoplay pauses on hover, keyboard focus or the pause button, and is disabled when the system asks for reduced motion. It holds at most three distinct, visible projects; `pnpm test` checks this. Highlighted projects also stay in the full list, and search and filters do not affect the section. An empty list (`[]`) removes it.
 
 Set the optional `"hidden": true` field to keep a project in the file without showing it in the gallery, search results, project count, or tag filters. Omit the field or set it to `false` to show the project. Hidden projects are still included in the site's client-side data.
 
