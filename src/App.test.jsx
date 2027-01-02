@@ -58,6 +58,18 @@ it('offers the configured highlights in order and keeps them while the list is s
   expect(headingNames('highlights')).toEqual(['Kitia']);
 });
 
+it('offers the audience measurement window from the footer, in the current language', () => {
+  render(<App />);
+  const link = () => within(screen.getByRole('contentinfo')).getByRole('link');
+
+  expect(link()).toHaveTextContent('Mesure d’audience');
+  expect(link()).toHaveAttribute('data-patoune-privacy');
+
+  fireEvent.click(screen.getByRole('button', { name: 'EN' }));
+
+  expect(link()).toHaveTextContent('Audience measurement');
+});
+
 it('prefers a saved language and persists later user changes', async () => {
   localStorage.setItem('grasdouble-locale', 'en');
   render(<App />);

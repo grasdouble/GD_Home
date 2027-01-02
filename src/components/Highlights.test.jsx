@@ -11,15 +11,13 @@ const text = {
 const live = { id: 'kitia', name: 'Kitia', description: { en: 'AI tools' }, tags: ['AI'], siteUrl: 'https://kitia.example', repositoryUrl: 'https://github.com/grasdouble/Kitia' };
 const repositoryOnly = { id: 'lufa', name: 'Lufa', description: { en: 'No website.' }, tags: ['CI'], siteUrl: '', repositoryUrl: 'https://github.com/grasdouble/Lufa' };
 
-it('tracks website and repository links separately from the project list', () => {
+it('links a live project to its website and to its repository', () => {
   render(<Highlights projects={[live]} locale="en" text={text} />);
 
   const website = screen.getByRole('link', { name: /Visit website/ });
   expect(website).toHaveAttribute('href', 'https://kitia.example');
-  expect(website).toHaveAttribute('data-analytics-link', 'kitia_highlight_website');
   const repository = screen.getByRole('link', { name: 'GitHub Kitia' });
   expect(repository).toHaveAttribute('href', 'https://github.com/grasdouble/Kitia');
-  expect(repository).toHaveAttribute('data-analytics-link', 'kitia_highlight_repository');
 });
 
 it('offers a single repository link when a project has no website', () => {
@@ -28,7 +26,6 @@ it('offers a single repository link when a project has no website', () => {
   const links = screen.getAllByRole('link');
   expect(links).toHaveLength(1);
   expect(links[0]).toHaveAttribute('href', 'https://github.com/grasdouble/Lufa');
-  expect(links[0]).toHaveAttribute('data-analytics-link', 'lufa_highlight_repository');
 });
 
 it('shows the first project and switches to the one picked', () => {

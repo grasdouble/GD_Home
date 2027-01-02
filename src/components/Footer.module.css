@@ -1,0 +1,11 @@
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 0 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 11px 'DM Mono', monospace;
+}
+.footer a { text-decoration: underline; text-underline-offset: 3px; }
+.footer a:hover { color: var(--ink); }
+.footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

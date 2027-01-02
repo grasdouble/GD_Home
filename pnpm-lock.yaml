@@ -166,6 +166,15 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/dm-mono':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/dm-sans':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource/manrope':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@vitejs/plugin-react':
         specifier: ^6.4.0
         version: 6.4.0(vite@8.4.6)
@@ -220,6 +229,15 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource/dm-mono@6.0.1':
+    resolution: {integrity: sha512-/SwJg0LIV6BjGQEPbS5H3VZy7VLaPrJvr3JoKurLGuiWYP++oSvyAIX2/eJ9Luv19ymgrAygi5X2PFY1Xlq1Pw==}
+
+  '@fontsource/dm-sans@6.0.2':
+    resolution: {integrity: sha512-gEUK0ddityadwTmVumBQ2QOPhk7Ik118s2S/PC0k5pudeAJxMM3fZcck8xEiVT1SZT7D0+3TdA16gXlStF2C8w==}
+
+  '@fontsource/manrope@6.0.1':
+    resolution: {integrity: sha512-SxWslTdVqgvpvwBynA3JnIwmnNKKFoBeiZeXaEZc02ci89NESqDtgV+B7PtghzIjEYve2e56ohcsGmAcI3JEVw==}
 
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
@@ -856,6 +874,12 @@ snapshots:
   '@babel/runtime@7.29.13': {}
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource/dm-mono@6.0.1': {}
+
+  '@fontsource/dm-sans@6.0.2': {}
+
+  '@fontsource/manrope@6.0.1': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
 

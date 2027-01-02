@@ -20,6 +20,7 @@ const translations = {
     visit: 'Visiter le site',
     view: 'Voir le projet',
     langLabel: 'Langue',
+    audienceMeasurement: 'Mesure d’audience',
   },
   en: {
     metaTitle: 'Grasdouble — Websites & projects',
@@ -42,6 +43,7 @@ const translations = {
     visit: 'Visit website',
     view: 'View project',
     langLabel: 'Language',
+    audienceMeasurement: 'Audience measurement',
   },
 };
 
