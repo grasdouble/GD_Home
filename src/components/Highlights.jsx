@@ -27,11 +27,11 @@ export default function Highlights({ projects, locale, text }) {
                 {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
               <div className={styles.actions}>
-                <a className={styles.primary} href={project.siteUrl || project.repositoryUrl} target="_blank" rel="noreferrer" data-analytics-link={`${project.id}_highlight_${project.siteUrl ? 'website' : 'repository'}`}>
+                <a className={styles.primary} href={project.siteUrl || project.repositoryUrl} target="_blank" rel="noreferrer">
                   {project.siteUrl ? text.visit : text.view} <ArrowUpRight size={16} />
                 </a>
                 {project.siteUrl && project.repositoryUrl && (
-                  <a className={styles.secondary} href={project.repositoryUrl} target="_blank" rel="noreferrer" aria-label={`GitHub ${project.name}`} data-analytics-link={`${project.id}_highlight_repository`}>
+                  <a className={styles.secondary} href={project.repositoryUrl} target="_blank" rel="noreferrer" aria-label={`GitHub ${project.name}`}>
                     <Github size={16} /> GitHub
                   </a>
                 )}

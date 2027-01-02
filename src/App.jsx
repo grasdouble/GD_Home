@@ -6,6 +6,7 @@ import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Highlights from './components/Highlights.jsx';
 import Projects from './components/Projects.jsx';
+import Footer from './components/Footer.jsx';
 import translations from './translations.jsx';
 
 const visibleProjects = projects
@@ -40,29 +41,32 @@ export default function App() {
   }, [locale, text]);
 
   return (
-    <main className={styles.pageShell}>
-      <Header
-        locale={locale}
-        onLocaleChange={setLocale}
-        organizationLabel={text.organization}
-        languageLabel={text.langLabel}
-      />
-      <Hero
-        headline={text.headline}
-        intro={text.intro}
-        explore={text.explore}
-        illustrationLabel={locale === 'fr' ? 'Panda GrasDouble devant un ordinateur' : 'GrasDouble panda at a computer'}
-      />
-      <Highlights projects={highlightedProjects} locale={locale} text={text} />
-      <Projects
-        repos={visibleProjects}
-        locale={locale}
-        text={text}
-        query={query}
-        onQueryChange={setQuery}
-        activeFilter={activeFilter}
-        onFilterChange={setActiveFilter}
-      />
-    </main>
+    <div className={styles.pageShell}>
+      <main>
+        <Header
+          locale={locale}
+          onLocaleChange={setLocale}
+          organizationLabel={text.organization}
+          languageLabel={text.langLabel}
+        />
+        <Hero
+          headline={text.headline}
+          intro={text.intro}
+          explore={text.explore}
+          illustrationLabel={locale === 'fr' ? 'Panda GrasDouble devant un ordinateur' : 'GrasDouble panda at a computer'}
+        />
+        <Highlights projects={highlightedProjects} locale={locale} text={text} />
+        <Projects
+          repos={visibleProjects}
+          locale={locale}
+          text={text}
+          query={query}
+          onQueryChange={setQuery}
+          activeFilter={activeFilter}
+          onFilterChange={setActiveFilter}
+        />
+      </main>
+      <Footer privacyLabel={text.audienceMeasurement} />
+    </div>
   );
 }
